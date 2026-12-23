@@ -39,6 +39,11 @@ h1,h2{font:400 clamp(40px,6vw,54px)/1 "League Gothic","Arial Narrow",sans-serif;
 #cab button{margin-right:-14px}
 #cab #inicio{font:inherit;text-transform:inherit;min-height:0;margin:0 0 0 -6px;padding:0 6px;text-decoration:none}
 #fecha{font-weight:700}
+@media(min-width:700px){ /* en la compu, todo en un renglón para dejarle lugar a las hojas */
+#cab{display:flex;align-items:center;gap:20px;margin-top:4px;border-bottom:3px solid}
+#cab h1{font-size:38px;padding:0}
+#cab div{flex:1;border:0}
+}
 @media(max-height:480px){#cab{display:none}}
 </style>
 <header id="cab"><h1><button id="inicio" title="Ir a la edición más nueva">Impacto 316</button></h1><div><span id="fecha"></span><button id="btn-numeros">Ediciones pasadas</button></div></header>
@@ -152,7 +157,7 @@ function estado(){
   const m=$('libro'); if(m) m.style.transform=doble&&pag===0?'translateX(-25%)':doble&&suelta(pag)?'translateX(25%)':'';
 }
 function armar(){
-  const c=$('mesa'), W=c.clientWidth-32, H=c.clientHeight-28;
+  const c=$('mesa'), W=c.clientWidth-32, H=c.clientHeight-16;
   if(W<50||H<50) return;
   tam=W+'x'+H;
   if(libro){libro.destroy();libro=null}
@@ -275,7 +280,7 @@ addEventListener('keydown',e=>{
   mover(d);
 });
 addEventListener('hashchange',()=>elegir(location.hash.slice(1)));
-let t; const ro=new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{const c=$('mesa');if(num&&libro&&tam!==(c.clientWidth-32)+'x'+(c.clientHeight-28))armar()},150)});
+let t; const ro=new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{const c=$('mesa');if(num&&libro&&tam!==(c.clientWidth-32)+'x'+(c.clientHeight-16))armar()},150)});
 ro.observe($('mesa'));
 // ---- Tapas de las ediciones pasadas: se dibujan de a una, solo las que se ven ----
 const cola=[]; let ocupado=false;
