@@ -37,10 +37,11 @@ h1,h2{font:400 clamp(40px,6vw,54px)/1 "League Gothic","Arial Narrow",sans-serif;
 #cab h1{padding-bottom:8px}
 #cab div{display:flex;justify-content:space-between;align-items:center;border-top:3px solid;border-bottom:1px solid}
 #cab button{margin-right:-14px}
+#cab #inicio{font:inherit;text-transform:inherit;min-height:0;margin:0 0 0 -6px;padding:0 6px;text-decoration:none}
 #fecha{font-weight:700}
 @media(max-height:480px){#cab{display:none}}
 </style>
-<header id="cab"><h1>Impacto 316</h1><div><span id="fecha"></span><button id="btn-numeros">Ediciones pasadas</button></div></header>
+<header id="cab"><h1><button id="inicio" title="Ir a la edición más nueva">Impacto 316</button></h1><div><span id="fecha"></span><button id="btn-numeros">Ediciones pasadas</button></div></header>
 
 <style>
 #mesa{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -259,6 +260,11 @@ async function elegir(id){
     n.lista=n.hojas.filter(Boolean).length===doc.numPages; tarea.destroy();
   }catch(e){ console.error(e); if(num===n&&!libro){num=null;avisar('No se pudo abrir esta edición. Probá recargar la página.')} }
 }
+$('inicio').onclick=()=>{ // edición más nueva, desde la tapa
+  if(!todos.length) return;
+  if(location.hash) history.replaceState(null,'',location.pathname);
+  if(num===todos[0]){ if(z>1) acercar(0); saltar(0) } else elegir(todos[0].id);
+};
 $('ant').onclick=()=>mover(-1); $('sig').onclick=()=>mover(1);
 $('pri').onclick=()=>saltar(0); $('fin').onclick=()=>saltar(num.paginas-1);
 $('btn-numeros').onclick=()=>{$('numeros').showModal();verAnio(num?.anio||todos[0]?.anio)}; $('n-cerrar').onclick=()=>$('numeros').close();
