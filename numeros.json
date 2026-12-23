@@ -1,0 +1,3 @@
+---
+---
+[{% for f in site.static_files %}{% if f.path contains "ediciones/" %}{{ f.path | jsonify }},{% endif %}{% endfor %}null]

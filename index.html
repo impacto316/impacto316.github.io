@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Impacto 316</title>
+<meta name="description" content="Impacto 316, el boletín de la Iglesia Evangélica Mennonita de la Costa.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Mismo estilo que el Impacto 2027: blanco, líneas negras, League Gothic y Barlow Condensed. Siempre claro, como el papel. */
+@font-face{font-family:"League Gothic";src:url(sistema/league-gothic.woff2);font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:500;src:url(sistema/barlow-500.woff2);font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(sistema/barlow-700.woff2);font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#161616;--verde:#c6da89;--acc:#d15c2c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.3 "Barlow Condensed","Arial Narrow",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:700 18px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--ink);background:none;border:0;min-height:44px;padding:0 14px;cursor:pointer;flex:none}
+button:hover:not(:disabled):not(.flecha){text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+h1,h2{font:400 clamp(40px,6vw,54px)/1 "League Gothic","Arial Narrow",sans-serif;margin:0;text-transform:uppercase}
+.bar{display:flex;align-items:center;justify-content:center;gap:2px;flex:none;background:var(--verde);padding:0 16px}
+.flecha{font-size:24px;min-width:44px;padding:0}
+.flecha svg{display:block;width:26px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.hoja{position:relative;background:#fff;overflow:hidden}
+.hoja img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.hoja a{position:absolute;border-radius:3px}
+.hoja a::after{content:"";position:absolute;inset:-8px -4px}
+.hoja a:hover{background:#d15c2c33}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#cab{flex:none;margin:12px 16px 0}
+#cab h1{padding-bottom:8px}
+#cab div{display:flex;justify-content:space-between;align-items:center;border-top:3px solid;border-bottom:1px solid}
+#cab button{padding-right:0}
+#fecha{font-weight:700}
+@media(max-height:480px){#cab{display:none}}
+</style>
+<header id="cab"><h1>Impacto 316</h1><div><span id="fecha"></span><button id="btn-numeros">Ediciones pasadas</button></div></header>
+
+<style>
+#mesa{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#mesa.cerca{cursor:grab}
+#lente{position:absolute;inset:0;display:grid;place-items:center;transform-origin:0 0}
+#libro{transition:transform .6s}
+#libro .hoja{box-shadow:0 0 0 1px #0000001f,0 3px 14px #00000024}
+/* pliegue del medio */
+.doble .hoja::after{content:"";position:absolute;inset:0;pointer-events:none}
+.doble .hoja.izq::after{background:linear-gradient(to left,#0000002e,#0000000d 5%,#0000 14%)}
+.doble .hoja.der::after{background:linear-gradient(to right,#0000002e,#0000000d 5%,#0000 14%)}
+
+</style>
+<main id="mesa"><div id="lente"><p id="aviso">Abriendo el Impacto…</p></div></main>
+
+<style>
+
+#nivel{padding:0;width:52px;font-weight:500}
+#sig{margin-right:clamp(0px,4vw,32px)}
+#cuenta{min-width:68px;text-align:center;font-variant-numeric:tabular-nums}
+</style>
+<nav class="bar" id="pie" aria-label="Páginas">
+<button class="flecha" id="ant" aria-label="Página anterior">←</button><span id="cuenta" aria-live="polite"></span><button class="flecha" id="sig" aria-label="Página siguiente">→</button><button class="flecha" id="menos" aria-label="Alejar"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15.2 15.2 21 21M7 10h6"/></svg></button><button id="nivel" aria-label="Volver al tamaño normal">100%</button><button class="flecha" id="mas" aria-label="Acercar"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15.2 15.2 21 21M7 10h6M10 7v6"/></svg></button>
+</nav>
+
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0008}
+#numeros{width:min(560px,calc(100% - 32px));padding:20px}
+#numeros header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid;padding-bottom:8px;margin-bottom:16px}
+#numeros h2{font-size:36px}#n-cerrar{padding-right:0}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px}
+#lista button{padding:0 0 10px;background:none;text-align:start}
+#lista img{display:block;width:100%;aspect-ratio:595.5/842.25;background:#f3f3f0;margin-bottom:8px;box-shadow:0 0 0 1px #0000001f}
+</style>
+<dialog id="numeros" aria-labelledby="n-t">
+<header><h2 id="n-t">Ediciones pasadas</h2><button id="n-cerrar">Cerrar</button></header>
+<div id="lista"></div>
+</dialog>
+
+<script src="sistema/page-flip.js"></script>
+<script>
+{
+// Para sumar un mes alcanza con subir el PDF a la carpeta ediciones (ver README.md)
+const $=id=>document.getElementById(id), ANCHO=matchMedia('(pointer:coarse)').matches?1500:1900;
+const quieto=matchMedia('(prefers-reduced-motion:reduce)');
+let todos=[], num, libro, pag=0, doble=false, tam='', z=1, tx=0, ty=0, PROP=595.5/842.25, pdfjs;
+
+// ---- Ediciones: salen de los nombres de los PDF ----
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function edicion(ruta){
+  const nombre=ruta.split('/').pop().replace(/\.pdf$/i,''), n=nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace('setiembre','septiembre');
+  const a=n.match(/20\d\d/)?.[0], resto=a?n.replace(a,' '):n;
+  let m=MESES.findIndex(x=>resto.includes(x)); if(m<0) m=(+(resto.match(/(?:^|\D)(0?[1-9]|1[0-2])(?!\d)/)?.[1]||0))-1;
+  const ok=a&&m>=0, url=ruta.replace(/^\//,'').split('/').map(encodeURIComponent).join('/');
+  return {url,hojas:[],paginas:0,orden:ok?a*12+m:0,id:ok?MESES[m]+'-'+a:encodeURIComponent(nombre),titulo:ok?MESES[m][0].toUpperCase()+MESES[m].slice(1)+' '+a:nombre};
+}
+async function listar(){
+  try{ return await (await fetch('numeros.json',{cache:'no-cache'})).json() }
+  catch{ // plan B: preguntarle a GitHub qué hay en la carpeta
+    const u=location.hostname.split('.')[0];
+    return (await (await fetch(`https://api.github.com/repos/${u}/${location.hostname}/contents/ediciones`)).json()).map(f=>f.path);
+  }
+}
+const abrirPdf=(n,mas)=>pdfjs.getDocument({url:n.url,isEvalSupported:false,...mas});
+async function dibujar(p,ancho){
+  const v=p.getViewport({scale:ancho/p.getViewport({scale:1}).width}), c=document.createElement('canvas');
+  c.width=Math.round(v.width); c.height=Math.round(v.height);
+  await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+  const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.88)); c.width=c.height=0;
+  return URL.createObjectURL(b);
+}
+function arreglar(u){ // los WhatsApp sin el 598 de Uruguay no abren el chat
+  const m=u.match(/(?:whatsapp\.com\/send\/?\?phone=|wa\.me\/)\+?0?(9\d{7})(?!\d)/); return m?'https://wa.me/598'+m[1]:u;
+}
+async function enlaces(p){
+  const v=p.getViewport({scale:1});
+  return (await p.getAnnotations()).filter(a=>/^https?:/.test(a.url||'')).map(a=>{
+    const [x1,y1,x2,y2]=v.convertToViewportRectangle(a.rect), url=arreglar(a.url);
+    return {url,texto:new URL(url).hostname.replace('www.',''),x:Math.min(x1,x2)/v.width*100,y:Math.min(y1,y2)/v.height*100,w:Math.abs(x2-x1)/v.width*100,h:Math.abs(y2-y1)/v.height*100};
+  });
+}
+function llenar(d,i){
+  const k=num.hojas[i]; if(!k) return;
+  const im=new Image(); im.src=k.src; im.alt=`Página ${i+1} de ${num.titulo}`; im.draggable=false;
+  d.replaceChildren(im,...k.links.map(l=>{
+    const a=document.createElement('a'); a.href=l.url; a.target='_blank'; a.draggable=false; a.rel='noopener'; a.setAttribute('aria-label',l.texto);
+    a.style.cssText=`left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%`; return a;
+  }));
+}
+const suelta=i=>i===0||(i===num.paginas-1&&num.paginas%2===0); // tapa y contratapa
+function hoja(i){
+  const d=document.createElement('div'); d.className='hoja'+(suelta(i)?'':i%2?' izq':' der'); d.dataset.i=i;
+  llenar(d,i); return d;
+}
+function estado(){
+  const n=num.paginas, abierta=doble&&!suelta(pag);
+  $('cuenta').textContent=abierta?`${pag+1}–${pag+2} de ${n}`:`${pag+1} de ${n}`;
+  $('ant').disabled=pag===0; $('sig').disabled=pag>=n-1||(abierta&&pag+2>=n);
+  const m=$('libro'); if(m) m.style.transform=doble&&pag===0?'translateX(-25%)':doble&&suelta(pag)?'translateX(25%)':'';
+}
+function armar(){
+  const c=$('mesa'), W=c.clientWidth-32, H=c.clientHeight-28;
+  if(W<50||H<50) return;
+  tam=W+'x'+H;
+  if(libro){libro.destroy();libro=null}
+  doble=W>=480; // dos páginas juntas, salvo en el celular parado
+  let w=Math.min(H*PROP,doble?W/2:W); w=Math.floor(w); const h=Math.floor(w/PROP);
+  const m=document.createElement('div'); m.id='libro'; m.className=doble?'doble':''; m.style.width=(doble?2*w:w)+'px'; m.style.height=h+'px';
+  $('lente').replaceChildren(m); z=1;
+  const hs=[...Array(num.paginas).keys()].map(hoja); m.append(...hs);
+  if(doble&&!suelta(pag)&&pag%2===0) pag--;
+  libro=new St.PageFlip(m,{width:w,height:h,size:'fixed',showCover:true,usePortrait:true,startPage:pag,flippingTime:700,maxShadowOpacity:.35,mobileScrollSupport:false,useMouseEvents:false});
+  libro.loadFromHTML(hs);
+  libro.on('flip',e=>{pag=e.data;estado();arriba()});
+  estado(); ver();
+}
+function mover(d){
+  if(!libro) return;
+  if(quieto.matches){d>0?libro.turnToNextPage():libro.turnToPrevPage();pag=libro.getCurrentPageIndex();estado();arriba()}
+  else{ if(!(d>0?$("sig"):$("ant")).disabled) $("libro").style.transform=""; d>0?libro.flipNext():libro.flipPrev() }
+}
+// ---- Zoom: z es el tamaño; tx, ty, el corrimiento ----
+const MAX=5;
+function ver(){
+  const c=$('mesa'), m=$('libro'); if(!m) return;
+  const sola=doble&&suelta(pag), eje=(t,L,s)=>{
+    const b=(L-s)/2, pad=12;
+    return s*z<=L-2*pad||z===1 ? (L-s*z)/2-b*z : Math.min(pad-b*z,Math.max(L-pad-(b+s)*z,t));
+  };
+  tx=eje(tx,c.clientWidth,m.offsetWidth/(sola?2:1)); ty=eje(ty,c.clientHeight,m.offsetHeight);
+  $('lente').style.transform=z===1?'':`translate(${tx}px,${ty}px) scale(${z})`;
+  c.classList.toggle('cerca',z>1);
+  $('nivel').textContent=Math.round(z*100)+'%'; $('menos').disabled=$('nivel').disabled=z<=1; $('mas').disabled=z>=MAX;
+}
+function acercar(f,x,y){ // x, y: punto que queda quieto
+  const c=$('mesa'); x??=c.clientWidth/2; y??=c.clientHeight/2;
+  let n=Math.min(MAX,Math.max(1,z*f)); if(n<1.02) n=1;
+  tx=x-(x-tx)*n/z; ty=y-(y-ty)*n/z; z=n; ver();
+}
+function arriba(){ if(z>1){tx=ty=1e6} ver() } // al pasar la hoja con zoom, arranca arriba a la izquierda
+const mesa=$('mesa'), dedos=new Map(); let ini, movio=false, pinza=false;
+const punto=e=>{const r=mesa.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+const medir=()=>{const [a,b]=[...dedos.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
+mesa.addEventListener('pointerdown',e=>{
+  if(e.button||dedos.size>1) return;
+  if(!dedos.size){ini=punto(e);movio=pinza=false}else pinza=movio=true;
+  dedos.set(e.pointerId,punto(e));
+});
+addEventListener('pointermove',e=>{
+  const a=dedos.get(e.pointerId); if(!a) return;
+  const p=punto(e);
+  if(dedos.size===2){
+    const v=medir(); dedos.set(e.pointerId,p); const n=medir();
+    tx+=n.x-v.x; ty+=n.y-v.y; acercar(n.d/v.d,n.x,n.y);
+  }else{
+    dedos.set(e.pointerId,p);
+    if(Math.hypot(p.x-ini.x,p.y-ini.y)>8) movio=true;
+    if(z>1&&movio){tx+=p.x-a.x;ty+=p.y-a.y;ver()}
+  }
+});
+addEventListener('pointerup',e=>{
+  if(!dedos.delete(e.pointerId)||dedos.size||pinza||z>1) return;
+  const p=punto(e), dx=p.x-ini.x;
+  if(movio){ if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(p.y-ini.y)) mover(dx<0?1:-1) }
+  else if(e.target.closest('#libro')&&!e.target.closest('a')){
+    const ult=num.paginas-1;
+    mover(pag===0?1:pag===ult&&(!doble||suelta(ult))?-1:p.x<mesa.clientWidth*(doble?.5:.33)?-1:1);
+  }
+});
+addEventListener('pointercancel',e=>dedos.delete(e.pointerId));
+mesa.addEventListener('click',e=>{if(movio)e.preventDefault()},true);
+mesa.addEventListener('dragstart',e=>e.preventDefault());
+mesa.addEventListener('wheel',e=>{ // pellizco del touchpad = rueda con ctrl
+  const p=punto(e), k=e.deltaMode?16:1;
+  if(e.ctrlKey||e.metaKey){e.preventDefault();acercar(Math.exp(-Math.max(-40,Math.min(40,e.deltaY*k))*.01),p.x,p.y)}
+  else if(z>1){e.preventDefault();tx-=e.deltaX*k;ty-=e.deltaY*k;ver()}
+},{passive:false});
+let esc=1; // Safari en Mac
+mesa.addEventListener('gesturestart',e=>{e.preventDefault();esc=1});
+mesa.addEventListener('gesturechange',e=>{e.preventDefault();if(!dedos.size){const p=punto(e);acercar(e.scale/esc,p.x,p.y);esc=e.scale}});
+$('mas').onclick=()=>acercar(1.3); $('menos').onclick=()=>acercar(1/1.3); $('nivel').onclick=()=>acercar(0);
+function avisar(t){
+  if(libro){libro.destroy();libro=null} z=1; $('lente').style.transform='';
+  const p=document.createElement('p'); p.id='aviso'; p.textContent=t; $('lente').replaceChildren(p);
+}
+async function elegir(id){
+  const n=todos.find(n=>n.id===id)||todos[0]; if(n===num) return;
+  num=n; pag=0; $('fecha').textContent=n.titulo;
+  if(n.paginas&&n.hojas[0]) armar(); else avisar('Abriendo el Impacto…');
+  if(n.lista) return;
+  try{
+    const tarea=abrirPdf(n); tarea.onProgress=e=>{const a=$('aviso');if(num===n&&a&&e.total)a.textContent=`Abriendo el Impacto… ${Math.min(99,Math.round(e.loaded/e.total*100))}%`};
+    const doc=await tarea.promise;
+    for(let i=0;i<doc.numPages;i++){
+      if(num!==n) break;
+      if(!n.hojas[i]){ const p=await doc.getPage(i+1); n.hojas[i]={links:await enlaces(p),src:await dibujar(p,ANCHO)};
+        if(!i){const v=p.getViewport({scale:1});n.prop=v.width/v.height} p.cleanup(); }
+      n.paginas=doc.numPages;
+      if(num!==n) break;
+      if(!libro){PROP=n.prop;armar()} else document.querySelectorAll(`#libro .hoja[data-i="${i}"]`).forEach(d=>llenar(d,i));
+    }
+    n.lista=n.hojas.filter(Boolean).length===doc.numPages; tarea.destroy();
+  }catch(e){ console.error(e); if(num===n&&!libro){num=null;avisar('No se pudo abrir esta edición. Probá recargar la página.')} }
+}
+$('ant').onclick=()=>mover(-1); $('sig').onclick=()=>mover(1);
+$('btn-numeros').onclick=()=>{$('numeros').showModal();tapas()}; $('n-cerrar').onclick=()=>$('numeros').close();
+addEventListener('keydown',e=>{
+  if(!$('numeros').open&&!e.ctrlKey&&!e.metaKey){ if(e.key==='+') acercar(1.3); if(e.key==='-') acercar(1/1.3); if(e.key==='0') acercar(0) }
+  const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!d||$('numeros').open) return;
+  mover(d);
+});
+addEventListener('hashchange',()=>elegir(location.hash.slice(1)));
+let t; const ro=new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{const c=$('mesa');if(num&&libro&&tam!==(c.clientWidth-32)+'x'+(c.clientHeight-28))armar()},150)});
+ro.observe($('mesa'));
+// ---- Tapas de las ediciones pasadas: se dibujan de a una, solo las que se ven ----
+const cola=[]; let ocupado=false;
+const ojo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){ojo.unobserve(e.target);cola.push(e.target)}seguir()},{root:null});
+async function seguir(){
+  if(ocupado) return; ocupado=true;
+  for(let im;im=cola.shift();){
+    const n=todos[im.dataset.n];
+    try{
+      if(n.hojas[0]) n.tapa=n.hojas[0].src;
+      else{const t=abrirPdf(n,{disableAutoFetch:true,disableStream:true}), p=await (await t.promise).getPage(1); n.tapa=await dibujar(p,360); t.destroy()}
+      im.src=n.tapa;
+    }catch{}
+  }
+  ocupado=false;
+}
+function tapas(){ $('lista').querySelectorAll('img:not([src])').forEach(im=>ojo.observe(im)) }
+(async()=>{
+  try{
+    const [rutas,m]=await Promise.all([listar(),import('./sistema/pdf.js')]);
+    pdfjs=m; m.GlobalWorkerOptions.workerSrc=new URL('sistema/pdf.worker.js',location.href).href;
+    todos=rutas.filter(r=>/\.pdf$/i.test(r||'')).map(edicion).sort((a,b)=>b.orden-a.orden);
+    if(!todos.length) return avisar('Todavía no hay ediciones para mostrar.');
+    todos.forEach((n,i)=>{
+      const b=document.createElement('button'), im=new Image(), s=document.createElement('span');
+      im.dataset.n=i; im.alt=''; s.textContent=n.titulo; b.append(im,s);
+      b.onclick=()=>{$('numeros').close();elegir(n.id)}; $('lista').append(b);
+    });
+    elegir(location.hash.slice(1));
+  }catch(e){ console.error(e); avisar('No se pudo abrir el Impacto. Probá recargar la página.') }
+})();
+}
+</script>
+</body>
+</html>
