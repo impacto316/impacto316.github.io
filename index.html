@@ -59,11 +59,12 @@ h1,h2{font:400 clamp(40px,6vw,54px)/1 "League Gothic","Arial Narrow",sans-serif;
 <style>
 
 #nivel{padding:0;width:52px;font-weight:500}
-#sig{margin-right:clamp(0px,4vw,32px)}
+#fin{margin-right:clamp(0px,2vw,32px)}
+@media(max-width:420px){#pie{padding:0 6px;gap:0}#pie .flecha{flex:1 1 44px;max-width:48px;min-width:34px}#pie #cuenta{min-width:56px}#nivel{width:44px}}
 #cuenta{min-width:68px;text-align:center;font-variant-numeric:tabular-nums}
 </style>
 <nav class="bar" id="pie" aria-label="Páginas">
-<button class="flecha" id="ant" aria-label="Página anterior">←</button><span id="cuenta" aria-live="polite"></span><button class="flecha" id="sig" aria-label="Página siguiente">→</button><button class="flecha" id="menos" aria-label="Alejar"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15.2 15.2 21 21M7 10h6"/></svg></button><button id="nivel" aria-label="Volver al tamaño normal">100%</button><button class="flecha" id="mas" aria-label="Acercar"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15.2 15.2 21 21M7 10h6M10 7v6"/></svg></button>
+<button class="flecha" id="pri" aria-label="Ir al principio" title="Ir al principio"><svg viewBox="0 0 24 24"><path d="M21 12H4M9 7l-5 5 5 5M15 7l-5 5 5 5"/></svg></button><button class="flecha" id="ant" aria-label="Página anterior" title="Página anterior"><svg viewBox="0 0 24 24"><path d="M20 12H5M10 7l-5 5 5 5"/></svg></button><span id="cuenta" aria-live="polite"></span><button class="flecha" id="sig" aria-label="Página siguiente" title="Página siguiente"><svg viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg></button><button class="flecha" id="fin" aria-label="Ir al final" title="Ir al final"><svg viewBox="0 0 24 24"><path d="M3 12h17M15 7l5 5-5 5M9 7l5 5-5 5"/></svg></button><button class="flecha" id="menos" aria-label="Alejar"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15.2 15.2 21 21M7 10h6"/></svg></button><button id="nivel" aria-label="Volver al tamaño normal">100%</button><button class="flecha" id="mas" aria-label="Acercar"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15.2 15.2 21 21M7 10h6M10 7v6"/></svg></button>
 </nav>
 
 <style>
@@ -139,7 +140,7 @@ function hoja(i){
 function estado(){
   const n=num.paginas, abierta=doble&&!suelta(pag);
   $('cuenta').textContent=abierta?`${pag+1}–${pag+2} de ${n}`:`${pag+1} de ${n}`;
-  $('ant').disabled=pag===0; $('sig').disabled=pag>=n-1||(abierta&&pag+2>=n);
+  $('pri').disabled=$('ant').disabled=pag===0; $('fin').disabled=$('sig').disabled=pag>=n-1||(abierta&&pag+2>=n);
   const m=$('libro'); if(m) m.style.transform=doble&&pag===0?'translateX(-25%)':doble&&suelta(pag)?'translateX(25%)':'';
 }
 function armar(){
@@ -162,6 +163,11 @@ function mover(d){
   if(!libro) return;
   if(quieto.matches){d>0?libro.turnToNextPage():libro.turnToPrevPage();pag=libro.getCurrentPageIndex();estado();arriba()}
   else{ if(!(d>0?$("sig"):$("ant")).disabled) $("libro").style.transform=""; d>0?libro.flipNext():libro.flipPrev() }
+}
+function saltar(i){ // al principio o al final
+  if(!libro||(i?$('fin'):$('pri')).disabled) return;
+  if(quieto.matches){libro.turnToPage(i);pag=libro.getCurrentPageIndex();estado();arriba()}
+  else{$('libro').style.transform='';libro.flip(i)}
 }
 // ---- Zoom: z es el tamaño; tx, ty, el corrimiento ----
 const MAX=5;
@@ -247,9 +253,11 @@ async function elegir(id){
   }catch(e){ console.error(e); if(num===n&&!libro){num=null;avisar('No se pudo abrir esta edición. Probá recargar la página.')} }
 }
 $('ant').onclick=()=>mover(-1); $('sig').onclick=()=>mover(1);
+$('pri').onclick=()=>saltar(0); $('fin').onclick=()=>saltar(num.paginas-1);
 $('btn-numeros').onclick=()=>{$('numeros').showModal();tapas()}; $('n-cerrar').onclick=()=>$('numeros').close();
 addEventListener('keydown',e=>{
   if(!$('numeros').open&&!e.ctrlKey&&!e.metaKey){ if(e.key==='+') acercar(1.3); if(e.key==='-') acercar(1/1.3); if(e.key==='0') acercar(0) }
+  if(!$('numeros').open){ if(e.key==='Home') saltar(0); if(e.key==='End') saltar(num.paginas-1) }
   const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!d||$('numeros').open) return;
   mover(d);
 });
