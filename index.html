@@ -109,7 +109,7 @@ const abrirPdf=(n,mas)=>pdfjs.getDocument({url:n.url,isEvalSupported:false,...ma
 async function dibujar(p,ancho){
   const v=p.getViewport({scale:ancho/p.getViewport({scale:1}).width}), c=document.createElement('canvas');
   c.width=Math.round(v.width); c.height=Math.round(v.height);
-  await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+  await p.render({canvasContext:c.getContext('2d'),viewport:v,intent:'print'}).promise; // 'print' dibuja aunque la pestaña esté tapada
   const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.88)); c.width=c.height=0;
   return URL.createObjectURL(b);
 }
