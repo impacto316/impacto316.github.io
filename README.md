@@ -20,4 +20,6 @@ El Impacto queda público apenas se sube. Si todavía no se puede mostrar, hay q
 - **Si la edición nueva no aparece primero:** revisar el nombre del archivo. Tiene que tener el año y el mes.
 - **Si el PDF pesa más de 25 MB:** GitHub no lo deja subir por la web. En Canva, descargarlo como "PDF estándar".
 
+La carpeta `tapas` tiene las tapas en chiquito, para que "Ediciones pasadas" abra rápido. No es obligatoria: si a un mes le falta la suya, la página la dibuja sola y tarda un poco más. Si se corrige la tapa de un mes, hay que borrar la imagen de ese mes en `tapas`, porque si no se sigue viendo la vieja.
+
 La carpeta `sistema` y los archivos `index.html` y `numeros.json` hacen funcionar la página. No hay que borrarlos.

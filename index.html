@@ -303,7 +303,11 @@ function verAnio(a){ // muestra un año por vez, del mes más nuevo al más viej
     if(n.anio!==a) return null;
     const b=document.createElement('button'), im=new Image(), s=document.createElement('span');
     im.dataset.n=i; im.alt=''; s.textContent=n.mes; b.append(im,s); if(n===num) b.className='abierta';
-    if(n.tapa) im.src=n.tapa; else ojo.observe(im);
+    if(n.tapa) im.src=n.tapa;
+    else{ // tapa ya hecha en la carpeta tapas; si no está, se dibuja desde el PDF
+      im.onerror=()=>{im.onerror=null;im.src='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';ojo.observe(im)};
+      im.src='tapas/'+n.url.split('/').pop().replace(/\.pdf$/i,'')+'.jpg';
+    }
     b.onclick=()=>{$('numeros').close();elegir(n.id)}; return b;
   }).filter(Boolean));
   $('lista').scrollTop=0;
