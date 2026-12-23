@@ -73,12 +73,19 @@ dialog::backdrop{background:#0008}
 #numeros{width:min(560px,calc(100% - 32px));padding:20px}
 #numeros header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid;padding-bottom:8px;margin-bottom:16px}
 #numeros h2{font-size:36px}#n-cerrar{padding-right:0}
-#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px}
+#numeros[open]{display:flex;flex-direction:column;overflow:hidden}
+#numeros header{flex:none}
+#anios{display:flex;flex-wrap:wrap;gap:4px;flex:none;margin-bottom:16px}
+#anios button{font:400 28px/1 "League Gothic","Arial Narrow",sans-serif}
+#anios button[aria-pressed=true]{background:var(--verde);text-decoration:none}
+#lista .abierta span{background:var(--verde);padding:2px 8px}
+#lista{overflow:auto;padding:2px;align-content:start;grid-auto-rows:max-content;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px}
 #lista button{padding:0 0 10px;background:none;text-align:start}
 #lista img{display:block;width:100%;aspect-ratio:595.5/842.25;background:#f3f3f0;margin-bottom:8px;box-shadow:0 0 0 1px #0000001f}
 </style>
 <dialog id="numeros" aria-labelledby="n-t">
 <header><h2 id="n-t">Ediciones pasadas</h2><button id="n-cerrar">Cerrar</button></header>
+<nav id="anios" aria-label="Años"></nav>
 <div id="lista"></div>
 </dialog>
 
@@ -97,7 +104,7 @@ function edicion(ruta){
   const a=n.match(/20\d\d/)?.[0], resto=a?n.replace(a,' '):n;
   let m=MESES.findIndex(x=>resto.includes(x)); if(m<0) m=(+(resto.match(/(?:^|\D)(0?[1-9]|1[0-2])(?!\d)/)?.[1]||0))-1;
   const ok=a&&m>=0, url=ruta.replace(/^\//,'').split('/').map(encodeURIComponent).join('/');
-  return {url,hojas:[],paginas:0,orden:ok?a*12+m:0,id:ok?MESES[m]+'-'+a:encodeURIComponent(nombre),titulo:ok?MESES[m][0].toUpperCase()+MESES[m].slice(1)+' '+a:nombre};
+  return {url,anio:ok?a:'Otras',mes:ok?MESES[m][0].toUpperCase()+MESES[m].slice(1):nombre,hojas:[],paginas:0,orden:ok?a*12+m:0,id:ok?MESES[m]+'-'+a:encodeURIComponent(nombre),titulo:ok?MESES[m][0].toUpperCase()+MESES[m].slice(1)+' '+a:nombre};
 }
 async function listar(){
   try{ return await (await fetch('numeros.json',{cache:'no-cache'})).json() }
@@ -254,7 +261,7 @@ async function elegir(id){
 }
 $('ant').onclick=()=>mover(-1); $('sig').onclick=()=>mover(1);
 $('pri').onclick=()=>saltar(0); $('fin').onclick=()=>saltar(num.paginas-1);
-$('btn-numeros').onclick=()=>{$('numeros').showModal();tapas()}; $('n-cerrar').onclick=()=>$('numeros').close();
+$('btn-numeros').onclick=()=>{$('numeros').showModal();verAnio(num?.anio||todos[0]?.anio)}; $('n-cerrar').onclick=()=>$('numeros').close();
 addEventListener('keydown',e=>{
   if(!$('numeros').open&&!e.ctrlKey&&!e.metaKey){ if(e.key==='+') acercar(1.3); if(e.key==='-') acercar(1/1.3); if(e.key==='0') acercar(0) }
   if(!$('numeros').open){ if(e.key==='Home') saltar(0); if(e.key==='End') saltar(num.paginas-1) }
@@ -272,25 +279,35 @@ async function seguir(){
   for(let im;im=cola.shift();){
     const n=todos[im.dataset.n];
     try{
-      if(n.hojas[0]) n.tapa=n.hojas[0].src;
+      if(n.tapa); else if(n.hojas[0]) n.tapa=n.hojas[0].src;
       else{const t=abrirPdf(n,{disableAutoFetch:true,disableStream:true}), p=await (await t.promise).getPage(1); n.tapa=await dibujar(p,360); t.destroy()}
       im.src=n.tapa;
     }catch{}
   }
   ocupado=false;
 }
-function tapas(){ $('lista').querySelectorAll('img:not([src])').forEach(im=>ojo.observe(im)) }
+function verAnio(a){ // muestra un año por vez, del mes más nuevo al más viejo
+  if(!a) return;
+  const anios=[...new Set(todos.map(n=>n.anio))];
+  $('anios').replaceChildren(...anios.map(x=>{
+    const b=document.createElement('button'); b.textContent=x; b.setAttribute('aria-pressed',x===a); b.onclick=()=>verAnio(x); return b;
+  }));
+  ojo.disconnect(); cola.length=0;
+  $('lista').replaceChildren(...todos.map((n,i)=>{
+    if(n.anio!==a) return null;
+    const b=document.createElement('button'), im=new Image(), s=document.createElement('span');
+    im.dataset.n=i; im.alt=''; s.textContent=n.mes; b.append(im,s); if(n===num) b.className='abierta';
+    if(n.tapa) im.src=n.tapa; else ojo.observe(im);
+    b.onclick=()=>{$('numeros').close();elegir(n.id)}; return b;
+  }).filter(Boolean));
+  $('lista').scrollTop=0;
+}
 (async()=>{
   try{
     const [rutas,m]=await Promise.all([listar(),import('./sistema/pdf.js')]);
     pdfjs=m; m.GlobalWorkerOptions.workerSrc=new URL('sistema/pdf.worker.js',location.href).href;
     todos=rutas.filter(r=>/\.pdf$/i.test(r||'')).map(edicion).sort((a,b)=>b.orden-a.orden);
     if(!todos.length) return avisar('Todavía no hay ediciones para mostrar.');
-    todos.forEach((n,i)=>{
-      const b=document.createElement('button'), im=new Image(), s=document.createElement('span');
-      im.dataset.n=i; im.alt=''; s.textContent=n.titulo; b.append(im,s);
-      b.onclick=()=>{$('numeros').close();elegir(n.id)}; $('lista').append(b);
-    });
     elegir(location.hash.slice(1));
   }catch(e){ console.error(e); avisar('No se pudo abrir el Impacto. Probá recargar la página.') }
 })();

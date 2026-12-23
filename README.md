@@ -9,7 +9,7 @@ La página es https://impacto316.github.io
 3. En esta página de GitHub, abrir la carpeta `ediciones`.
 4. Tocar **Add file** y después **Upload files**.
 5. Arrastrar el PDF y tocar el botón verde **Commit changes**.
-6. Esperar unos minutos y abrir la página. La edición nueva aparece primero y las otras quedan en "Ediciones pasadas".
+6. Esperar unos minutos y abrir la página. La edición nueva aparece primero y las otras quedan en "Ediciones pasadas", separadas por año. El orden sale del nombre del archivo, así que se pueden subir en cualquier orden.
 
 El Impacto queda público apenas se sube. Si todavía no se puede mostrar, hay que esperar para subirlo.
 
